@@ -22,6 +22,7 @@
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060607'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='%23f4f4f5'%3EM%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="intelligence.css">
 
     <script type="application/ld+json">
         {
@@ -74,21 +75,75 @@
         </nav>
     </header>
 
-    <main class="container" id="main" tabindex="-1">
+    <main id="main" tabindex="-1">
         <section id="home" class="intro" aria-labelledby="name">
-            <div id="about">
-                <p class="affiliation">MIT · Computer Science &amp; Neuroscience</p>
-                <h1 id="name">Mahmoud Abdelmoneum</h1>
-                <p id="research" class="bio">I’m a master’s student at MIT. I build AI agents and foundation models for science, study how neural networks learn and reason, and investigate how social experience relates to the brain.</p>
-                <div class="links">
-                    <a href="https://docs.google.com/document/d/1EcYGKKHokweB_0wmnnuizFOa0PxKA5Oc/edit?usp=sharing&amp;ouid=112318663727048852218&amp;rtpof=true&amp;sd=true">Résumé</a>
-                    <a href="https://scholar.google.com/citations?user=Mj6_mHsAAAAJ&amp;hl=en&amp;inst=4757196112871156912">Google Scholar</a>
+            <div class="intro-stage">
+                <div id="about">
+                    <p class="affiliation">
+                        <img class="portrait" src="profile-photo.jpg" alt="" width="1000" height="1000" decoding="async" fetchpriority="high">
+                        Master’s student at MIT
+                    </p>
+                    <h1 id="name">Mahmoud Abdelmoneum</h1>
+                    <p id="research" class="bio">I study intelligence across <a href="https://notes.andymatuschak.org/zQnTUMfm4YPLyi8GFA1Ym1e">Marr’s levels of analysis</a>. I build AI tools to understand the brain and use insights from neuroscience to improve how AI learns.</p>
+                    <div class="links">
+                        <a href="https://docs.google.com/document/d/1EcYGKKHokweB_0wmnnuizFOa0PxKA5Oc/edit?usp=sharing&amp;ouid=112318663727048852218&amp;rtpof=true&amp;sd=true">Résumé<span aria-hidden="true"> ↗</span></a>
+                        <a href="https://scholar.google.com/citations?user=Mj6_mHsAAAAJ&amp;hl=en&amp;inst=4757196112871156912">Google Scholar<span aria-hidden="true"> ↗</span></a>
+                    </div>
                 </div>
+
+                <figure class="sequence" aria-label="From cells to agents">
+                    <div class="plate">
+                        <canvas id="particles" role="img" aria-label="A neuron beside a magnified synapse"></canvas>
+                        <div class="annotations" aria-hidden="true">
+                            <span style="--x:79%; --y:51%">Synapse</span>
+                        </div>
+                        <div class="annotations" aria-hidden="true" hidden></div>
+                        <div class="annotations" aria-hidden="true" hidden>
+                            <span style="--x:50%; --y:6%">Forward pass</span>
+                            <span style="--x:90%; --y:60%">Loss</span>
+                            <span style="--x:50%; --y:94%">Backpropagation · ∂L/∂w</span>
+                        </div>
+                        <div class="annotations" aria-hidden="true" hidden>
+                            <span style="--x:50%; --y:7%">Action</span>
+                            <span style="--x:24%; --y:76%">Agent</span>
+                            <span style="--x:76%; --y:76%">Environment</span>
+                            <span style="--x:50%; --y:94%">Observation + reward</span>
+                        </div>
+                    </div>
+                    <figcaption>
+                        <div class="scene-controls">
+                            <div class="steps" role="group" aria-label="Choose a research illustration">
+                                <button type="button" aria-label="Cells and synapses" aria-pressed="true">01</button>
+                                <button type="button" aria-label="Neural circuits" aria-pressed="false">02</button>
+                                <button type="button" aria-label="Learning algorithms" aria-pressed="false">03</button>
+                                <button type="button" aria-label="Agents and environments" aria-pressed="false">04</button>
+                            </div>
+                            <button type="button" class="advance">Scroll to explore <span aria-hidden="true">↓</span></button>
+                        </div>
+                        <div class="captions" aria-live="polite" aria-atomic="true">
+                            <div class="scene">
+                                <h2>Cells &amp; synapses <span>Implementation</span></h2>
+                                <p>How do a cell’s molecular responses to its environment shape learning, memory, and development?</p>
+                            </div>
+                            <div class="scene">
+                                <h2>Neural circuits <span>Implementation</span></h2>
+                                <p>How do networks of neurons coordinate their activity to produce intelligent behavior?</p>
+                            </div>
+                            <div class="scene">
+                                <h2>Learning algorithms <span>Algorithmic</span></h2>
+                                <p>Which learning algorithms let brains and artificial neural networks improve with experience?</p>
+                            </div>
+                            <div class="scene">
+                                <h2>Agents &amp; environments <span>Computational</span></h2>
+                                <p>I now study how <em>agentic</em> systems learn to pursue goals and how to design them to interpret high-dimensional biological data.</p>
+                            </div>
+                        </div>
+                    </figcaption>
+                </figure>
             </div>
-            <img class="portrait" src="profile-photo.jpg" alt="Mahmoud Abdelmoneum" width="1000" height="1000" decoding="async" fetchpriority="high">
         </section>
 
-        <section id="work" class="section interests" aria-labelledby="work-title">
+        <section id="work" class="container section interests" aria-labelledby="work-title">
             <h2 id="work-title">Research interests</h2>
             <section class="interest-area" aria-labelledby="ai-for-science">
                 <h3 id="ai-for-science">AI for Science</h3>
@@ -198,7 +253,7 @@
             </section>
         </section>
 
-        <section id="other-work" class="section other-work" aria-labelledby="other-title">
+        <section id="other-work" class="container section other-work" aria-labelledby="other-title">
             <h2 id="other-title">Other selected work</h2>
             <article class="project" id="scientific-agent-survey">
                 <h3 class="project-title"><a href="projects/scientific-agent-survey.html">Agent Systems for Academic Research Automation</a></h3>
@@ -219,7 +274,7 @@
             </article>
         </section>
 
-        <section id="teaching" class="section" aria-labelledby="teaching-title">
+        <section id="teaching" class="container section" aria-labelledby="teaching-title">
             <h2 id="teaching-title">Teaching</h2>
             <ul class="appointments">
                 <li><span>Statistical Learning Theory and Applications</span><span>TA · MIT 9.520 / 6.7910 · Fall 2026</span></li>
@@ -248,7 +303,7 @@
             </details>
         </section>
 
-        <section id="contact" class="section contact" aria-labelledby="contact-title">
+        <section id="contact" class="container section contact" aria-labelledby="contact-title">
             <h2 id="contact-title">Contact</h2>
             <div class="links">
                 <a href="mailto:mabdel03@mit.edu">mabdel03@mit.edu</a>
@@ -259,6 +314,8 @@
     </main>
 
     <script src="script.js"></script>
+    <script src="point-clouds.js"></script>
+    <script src="intelligence.js"></script>
     <script src="neural-field.js"></script>
 </body>
 </html>

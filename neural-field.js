@@ -166,6 +166,11 @@
 
     function track(event) {
         if (!event.isPrimary || reducedMotion.matches || document.hidden) return;
+        // The opaque landing illustration provides its own local activation.
+        if (event.target.closest?.('.intro')) {
+            release();
+            return;
+        }
         if (!pointer && glow.opacity < 0.01) {
             glow.x = event.clientX;
             glow.y = event.clientY;
