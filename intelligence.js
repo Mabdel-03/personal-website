@@ -75,7 +75,11 @@
                 const perspective = 1000 / (1000 - scatter * z);
                 x = 400 + (u + scatter * (drift[i] - 0.55 * v)) * perspective;
                 y = 300 + (v + scatter * (drift[i + 1] + 0.55 * u)) * perspective;
-                light = (light + (to[i + 3] - light) * t) * (1 - 0.28 * scatter);
+                // Dissolve the outer edge of the cloud before it meets the
+                // rectangular canvas. The assembled branches stay sharp.
+                const radius2 = ((x - 400) / 400) ** 2 + ((y - 300) / 300) ** 2;
+                const fade = smooth(clamp((radius2 - 0.42) / 0.58)) * clamp(scatter * 1.8);
+                light = (light + (to[i + 3] - light) * t) * (1 - 0.28 * scatter) * (1 - fade);
             }
             if (pointer.power) {
                 x += tiltX * z;
@@ -109,6 +113,7 @@
     let start = 0;
     let step = 0;
     let settleTimer;
+    let settledAt = null;
     let pin;
     const runway = document.createElement('div');
     runway.className = 'runway';
@@ -161,6 +166,12 @@
     function scroll() {
         if (!step) return;
         const next = clamp((window.scrollY - start) / (step * last)) * last;
+        // After settling early, moving the scroll position toward the same
+        // scene should leave the assembled drawing intact.
+        if (settledAt !== null) {
+            if (next >= Math.min(settledAt, target) && next <= Math.max(settledAt, target)) return;
+            settledAt = null;
+        }
         if (target === next) return;
         // A navigation link can skip the entire sequence in one scroll.
         if (next === last && figure.getBoundingClientRect().bottom <= 0) position = last;
@@ -171,6 +182,7 @@
         // without nudging the document or canceling the user's scroll.
         if (next % 1) {
             settleTimer = setTimeout(() => {
+                settledAt = next;
                 target = Math.round(next);
                 request();
             }, 260);
@@ -179,6 +191,7 @@
 
     function layout() {
         clearTimeout(settleTimer);
+        settledAt = null;
         const prior = pin;
         pin = getComputedStyle(stage).display === 'grid' ? stage : figure;
         prior?.classList.remove('pinned');
